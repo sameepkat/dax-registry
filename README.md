@@ -23,7 +23,7 @@ dax install zoxide
     :entry "init.janet"    # defaults to init.janet (addon) or theme.janet (theme)
     :license "MIT"}
    ```
-2. Open a pull request adding an entry to `registry.janet`:
+2. Open a pull request adding **one file** at `packages/<your-addon>.janet` (do **not** edit `registry.janet` directly — it is auto-generated on merge):
    ```janet
    {:name "my-addon"
     :repo "owner/repo"

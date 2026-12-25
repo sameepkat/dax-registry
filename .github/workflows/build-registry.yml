@@ -1,0 +1,43 @@
+name: Build registry.janet
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/*.janet"
+      - ".github/workflows/build-registry.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate registry.janet from packages/*.janet
+        run: |
+          python3 - <<'EOF'
+          import pathlib
+
+          pkg_dir = pathlib.Path("packages")
+          files = sorted(pkg_dir.glob("*.janet"))
+          entries = [f.read_text().strip() for f in files if f.read_text().strip()]
+          body = "\n\n".join("  " + e.replace("\n", "\n  ") for e in entries)
+          content = "@[\n" + body + "\n]\n" if body else "@[]\n"
+          pathlib.Path("registry.janet").write_text(content)
+          EOF
+
+      - name: Commit updated registry.janet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry.janet
+          if git diff --cached --quiet; then
+            echo "registry.janet is already up to date"
+            exit 0
+          fi
+          git commit -m "Regenerate registry.janet"
+          git push

@@ -1,0 +1,8 @@
+(dax/alias "g"    "git")
+(dax/alias "gst"  "git status -sb")
+(dax/alias "gaa"  "git add --all")
+(dax/alias "gco"  "git checkout")
+(dax/alias "gp"   "git push")
+(dax/alias "gl"   "git pull")
+(dax/alias "gd"   "git diff")
+(dax/alias "glog" "git log --oneline --graph --decorate -n 20")

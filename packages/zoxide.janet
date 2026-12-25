@@ -1,5 +1,5 @@
 {:name "zoxide"
- :repo "sameepkat/dax-zoxide"
+ :repo "sameepkat/dax-registry#addons/zoxide"
  :type "addon"
  :author "sameepkat"
  :description "zoxide (z / zi) directory jumping integration"

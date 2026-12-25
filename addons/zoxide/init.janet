@@ -1,3 +1,7 @@
+(dax/on :chdir
+  (fn []
+    (dax/execute ["zoxide" "add" (dax/cwd)])))
+
 (dax/register-command "z"
   (fn [& args]
     (def cmd (if (empty? args) ["zoxide" "query"] @["zoxide" "query" ;args]))

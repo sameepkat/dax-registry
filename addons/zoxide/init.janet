@@ -1,5 +1,5 @@
 (dax/register-command "z"
-  (fn [args]
+  (fn [& args]
     (def cmd (if (empty? args) ["zoxide" "query"] @["zoxide" "query" ;args]))
     (def res (dax/execute cmd))
     (if (= (res :exit-code) 0)
@@ -13,7 +13,7 @@
         (res :exit-code)))))
 
 (dax/register-command "zi"
-  (fn [args]
+  (fn [& args]
     (def res (dax/execute @["zoxide" "query" "-i" ;args]))
     (if (= (res :exit-code) 0)
       (do

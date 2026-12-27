@@ -34,6 +34,13 @@
    :description "Oh My Zsh / community style Nix & NixOS aliases"
    :tags ["addon" "nix" "nixos" "aliases"]}
 
+  {:name "starship"
+   :repo "sameepkat/dax-registry#addons/starship"
+   :type "addon"
+   :author "sameepkat"
+   :description "Use Starship (starship.rs) as your Dax prompt with exit-code, duration, and right-prompt support"
+   :tags ["addon" "prompt" "starship"]}
+
   {:name "zoxide"
    :repo "sameepkat/dax-registry#addons/zoxide"
    :type "addon"

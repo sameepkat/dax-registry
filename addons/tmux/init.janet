@@ -1,0 +1,13 @@
+# Common tmux aliases for Dax
+(dax/alias "t"   "tmux")
+(dax/alias "tls" "tmux ls")
+(dax/alias "tl"  "tmux list-sessions")
+(dax/alias "tn"  "tmux new -s")
+(dax/alias "ta"  "tmux attach -t")
+(dax/alias "tat" "tmux attach -t")
+(dax/alias "td"  "tmux detach")
+(dax/alias "tr"  "tmux rename-session")
+(dax/alias "tk"  "tmux kill-session -t")
+(dax/alias "tks" "tmux kill-server")
+(dax/alias "tw"  "tmux list-windows")
+(dax/alias "tnw" "tmux new-window")
